@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://jerry.world:32222/whereiam_agg
+    username: test
+    password: test
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    bootstrap-servers: jerry.world:30092
+    streams:
+      application-id: where-i-am-aggregator
+      properties:
+        processing-guarantee: exactly_once_v2
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
